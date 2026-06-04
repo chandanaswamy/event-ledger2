@@ -2,8 +2,9 @@
 <configuration>
     <appender name="CONSOLE"
               class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>%d{ISO8601} [%thread] %-5level %logger{36} traceId=%X{traceId} - %msg%n</pattern>
+        <encoder
+                class="net.logstash.logback.encoder.LogstashEncoder">
+            <customFields>{"service":"gateway"}</customFields>
         </encoder>
     </appender>
     <root level="INFO">
